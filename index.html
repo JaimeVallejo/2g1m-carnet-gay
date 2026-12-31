@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carnet Gay • 2 Gays 1 Multiverso • Trivia LGBT+ LATAM</title>
+  <link rel="icon" type="image/png" href="assets/brand/icon-2g1m.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Chakra+Petch:wght@600;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Synthwave Grid & Twinkling Pixel Stars Background -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle CRT Scanline Vignette Overlay -->
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <!-- Top Utility Bar -->
+  <header class="top-utility">
+    <div class="utility-left">
+      <button id="btn-home" class="pixel-chip hidden" type="button" title="Volver al inicio">
+        <span class="chip-icon" aria-hidden="true">⌂</span> INICIO
+      </button>
+      <button id="btn-replay-intro" class="pixel-chip hidden" type="button" title="Ver intro de 2 Gays 1 Multiverso">
+        <span class="chip-icon" aria-hidden="true">▶</span> INTRO
+      </button>
+    </div>
+    <div class="utility-right">
+      <button id="btn-sound" class="pixel-chip" type="button" title="Activar o silenciar efectos 8-bit" aria-pressed="true">
+        <span id="sound-icon" aria-hidden="true">♪</span> <span id="sound-label">SFX ON</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="app" class="app-stage">
+    <!-- ==================== PANTALLA 0: CORTINILLA INTRO (2G1M) ==================== -->
+    <section id="screen-intro" class="screen screen--bumper screen--active" aria-label="Apertura 2 Gays 1 Multiverso">
+      <canvas id="intro-canvas" class="bumper-canvas" aria-hidden="true"></canvas>
+
+      <div class="intro-stage">
+        <div id="intro-countdown" class="intro-countdown">
+          <span id="intro-count-num" class="intro-count-num">4</span>
+        </div>
+
+        <img
+          id="intro-rocket"
+          class="intro-rocket"
+          src="assets/brand/cohete.png"
+          alt="Cohete 2 Gays 1 Multiverso"
+        />
+
+        <div id="intro-logo-wrap" class="intro-logo-wrap">
+          <img
+            class="intro-logo-img"
+            src="assets/brand/logo-2g1m.png"
+            alt="2 Gays 1 Multiverso"
+          />
+          <div class="intro-tagline">PRESENTA • CARNET GAY TRIVIA</div>
+        </div>
+      </div>
+
+      <button id="btn-skip-intro" class="bumper-skip-btn" type="button">
+        SALTAR INTRO ▶
+      </button>
+    </section>
+
+    <!-- ==================== PANTALLA 1: INICIO (VENTANA CARNET GAY) ==================== -->
+    <section id="screen-start" class="screen" aria-labelledby="start-title">
+      <div class="win95-window win95-window--start">
+        <div class="win95-titlebar">
+          <div class="win95-title-left">
+            <img
+              class="win95-brand-icon"
+              src="assets/brand/icon-2g1m.png"
+              alt="2G1M"
+            />
+            <span class="win95-title-text">Carnet Gay</span>
+          </div>
+          <div class="win95-controls" aria-hidden="true">
+            <button class="win95-ctrl" type="button" data-win-action="min" tabindex="-1">_</button>
+            <button class="win95-ctrl" type="button" data-win-action="max" tabindex="-1">□</button>
+            <button class="win95-ctrl win95-ctrl--close" type="button" data-win-action="close" tabindex="-1">✕</button>
+          </div>
+        </div>
+
+        <div class="win95-body win95-body--dither">
+          <div class="start-hero">
+            <!-- Tilted Pixel Carnet Graphic -->
+            <div class="carnet-mini-wrap">
+              <div class="carnet-mini">
+                <div class="carnet-mini-header">CARNET GAY • OFICIAL</div>
+                <div class="carnet-mini-content">
+                  <div class="carnet-mini-photo">
+                    <svg class="pixel-svg" viewBox="0 0 16 18" width="48" height="54" aria-hidden="true">
+                      <rect width="16" height="18" fill="#c7c4da" />
+                      <rect x="5" y="3" width="6" height="6" fill="#6b648a" />
+                      <rect x="4" y="4" width="8" height="4" fill="#6b648a" />
+                      <rect x="2" y="12" width="12" height="6" fill="#6b648a" />
+                      <rect x="4" y="10" width="8" height="2" fill="#6b648a" />
+                    </svg>
+                  </div>
+                  <div class="carnet-mini-info">
+                    <div class="carnet-mini-rainbow" aria-hidden="true">
+                      <svg class="pixel-svg" viewBox="0 0 20 12" width="62" height="38">
+                        <path d="M2 11h2V8h2V6h2V5h4v1h2v2h2v3h2V7h-2V5h-2V3h-8v2H4v2H2z" fill="#ff3b5c"/>
+                        <path d="M4 11h2V8h2V7h4v1h2v3h2V8h-2V6h-2V5H8v1H6v2H4z" fill="#ff9e2c"/>
+                        <path d="M6 11h2V9h4v2h2V8h-2V7H8v1H6z" fill="#ffe14d"/>
+                        <path d="M7 11h2V9h2v2h2V9h-2V8H9v1H7z" fill="#32d977"/>
+                        <path d="M8 11h4V10H8z" fill="#3b9eff"/>
+                      </svg>
+                    </div>
+                    <div class="carnet-mini-lines">
+                      <span class="px-bar w-60"></span>
+                      <span class="px-bar w-90"></span>
+                      <span class="px-bar w-75"></span>
+                      <span class="px-bar w-50"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="carnet-mini-footer">
+                  <span class="carnet-mini-sign">2G1M ★</span>
+                  <span class="carnet-mini-code">LATAM</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="start-copy">
+              <h1 id="start-title" class="start-heading">¿Ya tienes tu<br />acreditación?</h1>
+              <p class="start-sub">
+                Demuestra cuánto sabes de cultura <strong>LGBT+ en Latinoamérica</strong> en el test oficial de <strong>2 Gays 1 Multiverso</strong>.
+              </p>
+              <div class="start-meta-pills">
+                <span class="meta-pill" id="meta-round-count">● 2 PREGUNTAS EN DEMO</span>
+                <span class="meta-pill meta-pill--accent">● 3 VIDAS</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="win-toast" class="win-toast hidden" role="status"></div>
+
+          <button id="btn-start" class="win95-cta" type="button">
+            <span>Hacer el test ahora</span>
+            <!-- Pixel Rainbow Heart -->
+            <svg class="pixel-svg cta-heart" viewBox="0 0 13 11" width="28" height="24" aria-hidden="true">
+              <path d="M2 0h3v1h1v1h1V1h1V0h3v1h1v1h1v3h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9H4V8H3V7H2V6H1V5H0V2h1V1h1z" fill="#1b102b"/>
+              <path d="M2 1h3v1h1v1h1V2h1V1h3v1h1v1H1V2h1z" fill="#ff3355"/>
+              <rect x="1" y="3" width="11" height="1" fill="#ff962e"/>
+              <rect x="1" y="4" width="11" height="1" fill="#ffe24a"/>
+              <rect x="2" y="5" width="9" height="1" fill="#3be07b"/>
+              <rect x="3" y="6" width="7" height="1" fill="#3fa4ff"/>
+              <rect x="4" y="7" width="5" height="1" fill="#8b5cf6"/>
+              <rect x="5" y="8" width="3" height="1" fill="#c04dff"/>
+              <rect x="6" y="9" width="1" height="1" fill="#c04dff"/>
+              <rect x="2" y="2" width="1" height="1" fill="#ffffff"/>
+            </svg>
+          </button>
+
+          <p class="start-hint">Usa el mouse, pantalla táctil o teclado (◀ ▶ y ENTER)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 2: TRIVIA ARCADE ==================== -->
+    <section id="screen-trivia" class="screen" aria-live="polite">
+      <div class="trivia-layout">
+        <!-- Branded Top Bar: Podcast Logo on Left + Left-Aligned Question on Right -->
+        <div class="question-header question-header--branded">
+          <div class="header-brand-lockup">
+            <img
+              class="header-brand-logo"
+              src="assets/brand/logo-2g1m.png"
+              alt="2 Gays 1 Multiverso"
+            />
+          </div>
+          <div class="header-question-copy">
+            <h2 id="question-text" class="question-title">
+              ¿CUÁL DE ESTOS PARES SON POSICIONES O ROLES SEXUALES USADOS DE FORMA COMÚN EN EL SLANG GAY?
+            </h2>
+            <div class="question-subrow">
+              <span id="question-subtitle" class="question-subtitle">SELECCIÓN DE PERSONAJE • TRIVIA</span>
+              <span id="question-progress" class="question-progress">01 / 02</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Pixel-Art Option Cards -->
+        <div id="cards-grid" class="cards-grid" role="radiogroup" aria-label="Opciones de respuesta">
+          <!-- Renderizado dinámicamente por app.js -->
+        </div>
+
+        <!-- Explanation / Feedback Bar (appears after answering) -->
+        <div id="feedback-bar" class="feedback-bar hidden">
+          <div class="feedback-bar-inner">
+            <span id="feedback-tag" class="feedback-tag">DATO QUEER</span>
+            <p id="feedback-text" class="feedback-text"></p>
+            <button id="btn-next" class="next-pixel-btn" type="button">
+              SIGUIENTE <span aria-hidden="true">▶</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Arcade HUD -->
+        <footer class="trivia-hud">
+          <div class="hud-left-spacer"></div>
+
+          <div class="hud-controls">
+            <div class="hud-select-group">
+              <button id="btn-prev-card" class="hud-arrow" type="button" aria-label="Opción anterior">◀</button>
+              <span class="hud-label">SELECT</span>
+              <button id="btn-next-card" class="hud-arrow" type="button" aria-label="Siguiente opción">▶</button>
+            </div>
+
+            <button id="btn-confirm" class="hud-enter-group" type="button">
+              <span class="keycap">ENTER</span>
+              <span id="hud-confirm-label" class="hud-label">CONFIRMAR</span>
+            </button>
+
+            <div class="hud-lives-group" aria-label="Vidas restantes">
+              <!-- Pixel Gamepad SVG -->
+              <svg class="pixel-svg hud-gamepad" viewBox="0 0 22 14" width="38" height="24" aria-hidden="true">
+                <path d="M4 1h14v1h2v2h1v6h-1v2h-2v1h-4v-1h-1v-1H9v1H8v1H4v-1H2v-2H1V4h1V2h2z" fill="#18122b"/>
+                <path d="M4 2h14v1h1v1h1v5h-1v2h-1v1h-4v-1h-1v-1H9v1H8v1H4v-1H3V9H2V4h1V3h1z" fill="#b8b6d9"/>
+                <path d="M4 2h14v1H4z" fill="#e1e0f5"/>
+                <path d="M4 11h4v-1h1V9h4v1h1v1h4v1h-4v-1h-1v-1H9v1H8v1H4z" fill="#7c78a6"/>
+                <rect x="5" y="4" width="2" height="5" fill="#2c2447"/>
+                <rect x="3" y="6" width="6" height="2" fill="#2c2447"/>
+                <rect x="9" y="7" width="2" height="1" fill="#524973"/>
+                <rect x="12" y="7" width="2" height="1" fill="#524973"/>
+                <rect x="16" y="4" width="2" height="2" fill="#ff3b7f"/>
+                <rect x="14" y="6" width="2" height="2" fill="#3b9eff"/>
+                <rect x="18" y="6" width="2" height="2" fill="#ffd23f"/>
+              </svg>
+              <div id="hud-hearts" class="hud-hearts"></div>
+            </div>
+          </div>
+
+          <div id="hud-stars" class="hud-stars" aria-label="Puntuación en estrellas"></div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 2.5: CORTINILLA CIERRE / CALCULANDO PUNTAJE ==================== -->
+    <section id="screen-outro" class="screen screen--bumper" aria-label="Calculando puntaje y redes del podcast">
+      <canvas id="outro-rainbow-canvas" class="bumper-canvas" aria-hidden="true"></canvas>
+
+      <div class="outro-stage">
+        <!-- Calculating Progress Pill -->
+        <div class="outro-calc-banner">
+          <div class="outro-calc-row">
+            <span class="outro-calc-label">CALCULANDO TU CARNET GAY...</span>
+            <span id="outro-progress-pct" class="outro-calc-pct">0%</span>
+          </div>
+          <div class="outro-progress-track">
+            <div id="outro-progress-fill" class="outro-progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Retro White Social Window (matching 0008 Redes Podcast.mp4) -->
+        <div class="outro-social-window">
+          <!-- Floating Pixel Rocket Mascot -->
+          <img
+            class="outro-floating-rocket"
+            src="assets/brand/cohete.png"
+            alt=""
+            aria-hidden="true"
+          />
+          <!-- Floating 2G1M Icon Badge -->
+          <img
+            class="outro-floating-badge"
+            src="assets/brand/icon-2g1m.png"
+            alt=""
+            aria-hidden="true"
+          />
+
+          <div class="outro-win-bar">
+            <div class="outro-win-title">
+              <img class="outro-win-icon" src="assets/brand/icon-2g1m.png" alt="2G1M" />
+              <span>REDES DEL PODCAST</span>
+            </div>
+            <div class="outro-win-btns" aria-hidden="true">
+              <span>_</span><span>□</span><span>✕</span>
+            </div>
+          </div>
+
+          <div class="outro-win-body">
+            <div id="outro-social-icons" class="outro-social-icons"></div>
+            <div class="outro-handle-line">
+              <span id="outro-handle-text" class="outro-handle-text">@MULTIVERSOLGBT</span><span class="outro-cursor" aria-hidden="true">▌</span>
+            </div>
+          </div>
+
+          <!-- Golden Arcade Buttons + Pixel Joystick (matches 0008 Redes Podcast.mp4) -->
+          <div class="outro-arcade-bar" aria-hidden="true">
+            <span class="gold-px-pill">SUBSCRIBE</span>
+            <span class="gold-px-pill">LIKE</span>
+            <span class="gold-px-pill gold-px-pill--heart">♥</span>
+            <svg class="pixel-svg outro-joystick" viewBox="0 0 26 20" width="66" height="50">
+              <!-- Red ball top -->
+              <rect x="11" y="1" width="4" height="4" fill="#e52521"/>
+              <rect x="12" y="2" width="1" height="1" fill="#ff9e9c"/>
+              <!-- Stick -->
+              <rect x="12" y="5" width="2" height="6" fill="#4a4370"/>
+              <!-- Base -->
+              <path d="M3 10h20v2h2v6H1v-6h2z" fill="#18122b"/>
+              <rect x="3" y="11" width="20" height="4" fill="#eceaf7"/>
+              <rect x="2" y="15" width="22" height="2" fill="#8f8ab5"/>
+              <!-- Red arcade buttons on deck -->
+              <rect x="5" y="12" width="3" height="2" fill="#e52521"/>
+              <rect x="18" y="12" width="3" height="2" fill="#ff962e"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <button id="btn-skip-outro" class="bumper-skip-btn" type="button">
+        VER RESULTADO ▶
+      </button>
+    </section>
+
+    <!-- ==================== PANTALLA 3: RESULTADO / CARNET OFICIAL ==================== -->
+    <section id="screen-result" class="screen" aria-labelledby="result-title">
+      <div class="win95-window win95-window--result">
+        <div class="win95-titlebar">
+          <div class="win95-title-left">
+            <img
+              class="win95-brand-icon"
+              src="assets/brand/icon-2g1m.png"
+              alt="2G1M"
+            />
+            <span class="win95-title-text">Carnet Gay • Acreditación Oficial</span>
+          </div>
+          <div class="win95-controls" aria-hidden="true">
+            <span class="win95-ctrl">_</span>
+            <span class="win95-ctrl">□</span>
+            <span class="win95-ctrl">✕</span>
+          </div>
+        </div>
+
+        <div class="win95-body win95-body--dither">
+          <div class="result-grid">
+            <!-- Left: Live Carnet Preview -->
+            <div class="result-carnet-col">
+              <div class="carnet-official" id="carnet-preview">
+                <div class="carnet-official-top">
+                  <span class="carnet-top-brand">
+                    <img class="carnet-top-icon" src="assets/brand/icon-2g1m.png" alt="2G1M" />
+                    CARNET GAY • OFICIAL
+                  </span>
+                  <span id="carnet-folio">#LATAM-001</span>
+                </div>
+                <div class="carnet-official-body">
+                  <div class="carnet-official-avatar">
+                    <img id="carnet-avatar-img" src="assets/cards/q08_d.jpg" alt="Avatar del Carnet" />
+                  </div>
+                  <div class="carnet-official-fields">
+                    <div class="carnet-field-label">TITULAR</div>
+                    <div id="carnet-name-display" class="carnet-field-value">INVITADE VIP</div>
+                    <div class="carnet-field-label">RANGO CULTURAL</div>
+                    <div id="carnet-rank-display" class="carnet-field-rank">ÍCONO QUEER LATAM</div>
+                    <div class="carnet-official-bottom-row">
+                      <div>
+                        <div class="carnet-field-label">PUNTAJE</div>
+                        <div id="carnet-score-display" class="carnet-field-score">2 / 2</div>
+                      </div>
+                      <div id="carnet-stamp" class="carnet-stamp">APROBADO</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="carnet-official-socials">
+                  2 GAYS 1 MULTIVERSO • @MULTIVERSOLGBT • @MULTIVERSOGAY
+                </div>
+                <div class="carnet-official-rainbow" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <!-- Customize Name & Avatar -->
+              <div class="carnet-customizer">
+                <label class="customizer-label" for="input-player-name">PERSONALIZA TU CARNET:</label>
+                <input
+                  id="input-player-name"
+                  class="win95-input"
+                  type="text"
+                  maxlength="22"
+                  placeholder="Escribe tu nombre o apodo..."
+                  autocomplete="off"
+                />
+                <div id="avatar-picker" class="avatar-picker" aria-label="Elegir avatar"></div>
+              </div>
+            </div>
+
+            <!-- Right: Score Summary & Actions -->
+            <div class="result-info-col">
+              <div id="result-badge" class="result-status-badge">✓ ACREDITACIÓN APROBADA</div>
+              <h2 id="result-title" class="result-heading">¡Ícono Queer LATAM!</h2>
+              <p id="result-message" class="result-copy">
+                Dominas el slang y la cultura comunitaria. Tu Carnet Gay oficial está listo para descargar.
+              </p>
+
+              <div class="result-stats-box">
+                <div class="stat-item">
+                  <span class="stat-label">ACIERTOS</span>
+                  <span id="stat-correct" class="stat-val">2 / 2</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-label">PRECISIÓN</span>
+                  <span id="stat-accuracy" class="stat-val">100%</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-label">VIDAS</span>
+                  <span id="stat-lives" class="stat-val">3 / 3</span>
+                </div>
+              </div>
+
+              <div class="result-actions">
+                <button id="btn-download-carnet" class="win95-cta win95-cta--primary" type="button">
+                  <span>Descargar Carnet (PNG)</span>
+                  <span aria-hidden="true">⬇</span>
+                </button>
+                <button id="btn-replay" class="win95-cta win95-cta--secondary" type="button">
+                  <span>Jugar otra vez</span>
+                  <span aria-hidden="true">↻</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Purple Slime Pixel-Art Transition Overlay -->
+  <canvas id="slime-canvas" aria-hidden="true"></canvas>
+
+  <!-- Scripts (works directly over file:// without CORS errors) -->
+  <script src="data/questions.js"></script>
+  <script src="js/sfx.js"></script>
+  <script src="js/bg-synthwave.js"></script>
+  <script src="js/slime-transition.js"></script>
+  <script src="js/bumpers.js"></script>
+  <script src="js/carnet-export.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
